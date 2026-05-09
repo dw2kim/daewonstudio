@@ -1,0 +1,98 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Daewon Studio — Mobile apps by Daewon Kim",
+  description = "Small, focused mobile apps for iOS and Android, built in Toronto.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="author" content="Dae Won Kim" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.site} />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <title>{title}</title>
+  </head>
+  <body class="text-[var(--color-fg)]">
+    <div class="mx-auto flex min-h-dvh w-full max-w-6xl flex-col px-6 sm:px-8">
+      <header class="flex items-center justify-between py-8">
+        <a
+          href="/"
+          class="group inline-flex items-baseline gap-2 font-mono text-sm tracking-tight"
+        >
+          <span class="text-[var(--color-fg)]">daewon</span><span
+            class="text-[var(--color-accent)] transition group-hover:opacity-80">/studio</span
+          >
+        </a>
+        <nav class="flex items-center gap-6 text-sm text-[var(--color-muted)]">
+          <a
+            href="https://github.com/dw2kim"
+            target="_blank"
+            rel="noopener"
+            class="transition hover:text-[var(--color-fg)]">GitHub</a
+          >
+          <a href="/privacy" class="transition hover:text-[var(--color-fg)]">Privacy</a>
+        </nav>
+      </header>
+
+      <main class="flex-1">
+        <slot />
+      </main>
+
+      <footer class="mt-24 border-t border-[var(--color-line)] py-8">
+        <div
+          class="flex flex-col items-start justify-between gap-4 text-sm text-[var(--color-muted)] sm:flex-row sm:items-center"
+        >
+          <p>© {new Date().getFullYear()} Dae Won Kim. All rights reserved.</p>
+          <div class="flex items-center gap-5">
+            <a
+              href="https://www.linkedin.com/in/dw2kim/"
+              target="_blank"
+              rel="noopener"
+              class="transition hover:text-[var(--color-fg)]">LinkedIn</a
+            >
+            <a
+              href="https://github.com/dw2kim"
+              target="_blank"
+              rel="noopener"
+              class="transition hover:text-[var(--color-fg)]">GitHub</a
+            >
+            <a
+              href="https://www.youtube.com/channel/UC20eBosE7nW0uWqh9np_znQ"
+              target="_blank"
+              rel="noopener"
+              class="transition hover:text-[var(--color-fg)]">YouTube</a
+            >
+            <a href="/privacy" class="transition hover:text-[var(--color-fg)]">Privacy</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-71S7YH76T5"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-71S7YH76T5");
+    </script>
+  </body>
+</html>

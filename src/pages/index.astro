@@ -1,0 +1,39 @@
+---
+import Layout from "../layouts/Layout.astro";
+import AppCard from "../components/AppCard.astro";
+import { apps } from "../data/apps";
+---
+
+<Layout>
+  <section class="pt-12 pb-20 sm:pt-20">
+    <div class="flex flex-col gap-6">
+      <p
+        class="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--color-line)] bg-[var(--color-bg-elev)]/60 px-3 py-1 font-mono text-xs text-[var(--color-muted)]"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] [animation:ping_2s_ease-in-out_infinite]"></span>
+        Currently shipping
+      </p>
+      <h1
+        class="max-w-3xl text-4xl leading-[1.05] font-semibold tracking-tight sm:text-6xl"
+      >
+        Small, focused mobile apps —
+        <span class="text-[var(--color-accent)]">built in Toronto.</span>
+      </h1>
+      <p class="max-w-2xl text-base text-[var(--color-muted)] sm:text-lg">
+        I'm Daewon Kim. I design and ship apps for iOS and Android — fitness
+        timers, home workouts, creator analytics, and a few more on the way.
+      </p>
+    </div>
+  </section>
+
+  <section class="pb-20">
+    <div class="mb-8 flex items-baseline justify-between">
+      <h2 class="font-mono text-xs tracking-[0.2em] text-[var(--color-muted)] uppercase">
+        Apps · {apps.length}
+      </h2>
+    </div>
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {apps.map((app) => <AppCard app={app} />)}
+    </div>
+  </section>
+</Layout>
